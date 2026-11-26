@@ -5,6 +5,10 @@ require('dotenv').config();
 
 const app = express();
 const PORT = process.env.PORT || 5001;
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET || JWT_SECRET.length < 32) {
+  throw new Error('Set JWT_SECRET to a unique value of at least 32 characters.');
+}
 
 app.use(cors());
 app.use(express.json());
@@ -20,8 +24,6 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('./models/User');
 const Transaction = require('./models/Transaction');
-
-const JWT_SECRET = 'REDACTED_HISTORICAL_VALUE'; // in production, move to .env
 
 // =======================
 // AUTH ROUTES

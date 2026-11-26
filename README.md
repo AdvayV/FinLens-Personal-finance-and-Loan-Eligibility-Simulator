@@ -1,5 +1,8 @@
-# FinLens: Personal Finance Insights Dashboard with In-Built Loan Eligibility Simulator
+# FinLens (legacy HTML client)
 
+This repository contains the original HTML implementation. The [React FinLens repository](https://github.com/AdvayV/FinLens-on-Reactjs) is the maintained version.
+
+For archival local use, create `backend/.env` from `backend/.env.example`, point it at a local MongoDB instance, and generate a unique `JWT_SECRET` of at least 32 characters before starting the server. Keep the `.env` file out of version control. Gemini is optional.
 > A behaviour-aware personal finance analytics platform offering transparent financial intelligence through explainable loan eligibility assessment.
 
 ---
@@ -171,7 +174,7 @@ mongoose
 PORT=5001
 MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.xxxxxx.mongodb.net/finlens?retryWrites=true&w=majority
 GEMINI_API_KEY=<your-google-gemini-api-key>
-JWT_SECRET=<your-secret-key>
+JWT_SECRET= # Set a unique value of at least 32 characters
 ```
 
 ### Middleware Stack
